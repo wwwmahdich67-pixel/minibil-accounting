@@ -234,4 +234,26 @@ function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&l
 document.querySelectorAll('nav button').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('active',x===b));document.querySelectorAll('.panel').forEach(x=>x.classList.toggle('active',x.id===b.dataset.tab));}));
 renderAll();
 </script>
+ <script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/12.6.0/firebase-app.js";
+import { getFirestore, enableIndexedDbPersistence } from "https://www.gstatic.com/firebasejs/12.6.0/firebase-firestore.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyBPfmfYPlgP19bItJp0h6jSPRvjR6rwC7s",
+  authDomain: "minibil--mohtasham.firebaseapp.com",
+  projectId: "minibil--mohtasham",
+  storageBucket: "minibil--mohtasham.firebasestorage.app",
+  messagingSenderId: "808444187216",
+  appId: "1:808444187216:web:0b6849651a95d318db3755",
+  measurementId: "G-KT1EDN5T1K"
+};
+
+const app = initializeApp(firebaseConfig);
+const db = getFirestore(app);
+
+window.firebaseApp = app;
+window.firebaseDB = db;
+
+console.log("Firebase connected successfully");
+</script>
 </body></html>
